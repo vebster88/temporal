@@ -1,5 +1,4 @@
 import io.temporal.client.WorkflowClient;
-import io.temporal.client.WorkflowOptions;
 import io.temporal.serviceclient.WorkflowServiceStubs;
 import io.temporal.worker.Worker;
 import io.temporal.worker.WorkerFactory;
@@ -16,15 +15,6 @@ public class HelloWorker {
         worker.registerActivitiesImplementations(new GreetingActivitiesImpl());
 
         factory.start();
-
-        WorkflowOptions options = WorkflowOptions.newBuilder()
-                .setTaskQueue("hello-task-queue")
-                .setWorkflowId("hello-workflow-id")
-                .build();
-        HelloWorkflow workflow = client.newWorkflowStub(HelloWorkflow.class, options);
-        String result = workflow.greet("Temporal and OMS team");
-        System.out.println("Workflow result: " + result);
-
-        System.exit(0);
+        System.out.println("Worker started. Listening for tasks...");
     }
 }
