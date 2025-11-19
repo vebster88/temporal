@@ -22,7 +22,7 @@ public class HelloWorker {
                 .setWorkflowId("hello-workflow-id")
                 .build();
         HelloWorkflow workflow = client.newWorkflowStub(HelloWorkflow.class, options);
-        String result = workflow.greet("Temporal");
+        String result = workflow.greet("Temporal and OMS team");
         System.out.println("Workflow result: " + result);
 
         System.exit(0);
